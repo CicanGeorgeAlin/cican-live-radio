@@ -85,7 +85,8 @@ The station owner is responsible for ensuring that uploaded and broadcast music 
 ### Phase 0 — Architecture and repository preparation
 - [x] Confirm music-first product direction.
 - [x] Select a self-hosted architecture based on AzuraCast.
-- [ ] Approve hosting budget and provider.
+- [x] Approve €0/month budget and European location; Oracle Cloud Always Free selected as first candidate.
+- [ ] Verify Oracle account eligibility and European home-region availability.
 - [ ] Provision an owner-controlled VPS.
 
 ### Phase 1 — Private radio engine
