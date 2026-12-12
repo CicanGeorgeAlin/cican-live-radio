@@ -5,20 +5,24 @@ This guide keeps the station free while the first live-audio test is prepared.
 ## 1. Hosting and stream roles
 
 - GitHub Pages serves the CICAN website.
-- Caster.fm Free Cloud provides the Icecast streaming server.
+- Caster.fm Free Cloud provides the Icecast streaming server and a public radio website/player.
 - An Android Icecast source app sends microphone audio from the Pixel 6 to Caster.fm.
-- Listeners use the public HTTPS listening URL supplied by Caster.fm.
+- Listeners can listen through Caster.fm's public radio page or its official embeddable player widget on the CICAN website.
 
 The website and radio server are separate. GitHub Pages cannot accept or relay a live microphone stream.
 
 ## 2. Create the free Caster.fm station
 
 1. Open https://cloud.caster.fm/ and register for the Free Cloud plan.
-2. In the station control panel, locate the server connection details and the public listener/player URL.
-3. Keep the source password and API token private. Never commit them to this repository, send them in chat, or put them in website JavaScript.
-4. Confirm the plan's current limits in Caster.fm's plan comparison: https://www.caster.fm/compare/
+2. In the station control panel, create/name the station **CICAN LIVE RADIO** if the name is available.
+3. Locate the server connection details for the broadcaster app.
+4. Locate the public radio page and the official player/widget embed option.
+5. Keep the source password and API token private. Never commit them to this repository, send them in chat, or put them in website JavaScript.
+6. Review the current plan limits: https://www.caster.fm/compare/
 
-Current published Free Cloud limits include up to 400 listener slots and up to 96 Kbps. Free Cloud does not include AutoDJ; the stream is live only while a source client is connected.
+Caster.fm currently lists Free Cloud as free, with up to 400 listener slots and up to 96 Kbps. Its plan comparison says Free listeners use the provider's radio website and widgets; the direct-stream-link feature is not included on Free. This means we should use Caster.fm's official embed widget on the CICAN website, not assume a raw Icecast URL can be used in a normal HTML audio player.
+
+Free Cloud does not include AutoDJ, so it will not automatically play a programme library while the broadcaster is offline.
 
 ## 3. Pixel 6 source app
 
@@ -28,14 +32,14 @@ https://www.caster.fm/help/cloud/broadcasting-tutorials/other-broadcast-software
 Cool Mic is open source and available through F-Droid:
 https://f-droid.org/packages/cc.echonet.coolmicapp/
 
-Important: the F-Droid listing currently shows an older app release (1.3.0, September 2021). Check compatibility and permissions on the Pixel 6 before relying on it for a public broadcast. Do not install APKs from unofficial download mirrors.
+Important: the F-Droid listing shows an older app release. Check compatibility and permissions on the Pixel 6 before relying on it for a public broadcast. Do not install APKs from unofficial download mirrors.
 
-In the source app, enter only the connection values supplied by the Caster.fm dashboard. The exact fields and mount point depend on the station's server configuration; do not guess them. Use the supported codec and bitrate for the Free Cloud plan (no more than 96 Kbps).
+In the source app, enter only the connection values supplied by the Caster.fm dashboard. The exact fields and mount point depend on the station's server configuration; do not guess them. Keep the bitrate at or below 96 Kbps for the Free plan. Caster.fm lists MP3 and Opus among its supported formats.
 
 ## 4. Pixel 6 preparation
 
 - Grant microphone permission to the broadcaster app.
-- Use a reliable Wi-Fi connection for the first test.
+- Use reliable Wi-Fi for the first test.
 - Disable Battery Saver during the test and allow the broadcaster app unrestricted battery use if Android offers that setting.
 - Enable Do Not Disturb to avoid incoming calls interrupting a broadcast.
 - Keep the phone powered and monitor audio levels with headphones.
@@ -43,11 +47,11 @@ In the source app, enter only the connection values supplied by the Caster.fm da
 
 A wired headset with a microphone may be used if Android selects it as the input. Bluetooth audio routing can vary; test before going live.
 
-## 5. Connect the public player
+## 5. Connect the CICAN website player
 
-After the station is created, obtain the public HTTPS listener URL from Caster.fm. Add that URL to the `STREAM_URL` constant in `index.html`.
+After the station is created, copy the official public player/widget embed code from the Caster.fm dashboard. We will add that exact provider-generated widget to index.html and publish an updated website.
 
-Only the public listener URL belongs in the website. Never put source passwords, API tokens, private control-panel links, or credentials in `index.html`.
+Do not substitute the private source credentials or API token into the website. Do not publish private dashboard URLs. If Caster.fm provides a separate public radio-page URL, that can also be linked as a fallback.
 
 ## 6. Recorded programmes and listener conversations
 
@@ -60,4 +64,4 @@ The first website version reserves space for the programme archive and listener 
 
 ## 7. Free-plan reality
 
-A free live station can be tested without a monthly subscription, but free tiers have limits. Caster.fm Free Cloud does not provide AutoDJ for unattended 24/7 playback. A phone-based broadcast also depends on the phone, network and source app staying connected.
+A free live station can be tested without a monthly subscription, but free tiers have limits. Caster.fm Free Cloud does not provide AutoDJ for unattended 24/7 playback. Its Free plan uses the provider's radio website and widgets rather than a direct stream link. A phone-based broadcast also depends on the phone, network and source app staying connected.
