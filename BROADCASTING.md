@@ -13,12 +13,13 @@ The website and radio server are separate. GitHub Pages cannot accept or relay a
 
 ## 2. Create the free Caster.fm station
 
-1. Open https://cloud.caster.fm/ and register for the Free Cloud plan.
-2. In the station control panel, create/name the station **CICAN LIVE RADIO** if the name is available.
-3. Locate the server connection details for the broadcaster app.
-4. Locate the public radio page and the official player/widget embed option.
-5. Keep the source password and API token private. Never commit them to this repository, send them in chat, or put them in website JavaScript.
-6. Review the current plan limits: https://www.caster.fm/compare/
+1. The **CICAN LIVE RADIO** Free Cloud station has been created.
+2. The dashboard showed the streaming server as Online.
+3. The Pixel 6 source-app test currently reports **Connection Failed**; a successful broadcast has not yet been confirmed.
+4. The dashboard connection details visible so far are host `morcast.caster.fm`, port `15093`, username `source`, and the channel-specific mount point shown in the dashboard.
+5. The broadcast password was visible in a screenshot. Treat it as compromised: regenerate it in Caster.fm and enter the new source password only in the broadcaster app.
+6. Keep the source password and API token private. Never commit them to this repository, send them in chat, or put them in website JavaScript.
+7. Review current plan limits: https://www.caster.fm/compare/
 
 Caster.fm currently lists Free Cloud as free, with up to 400 listener slots and up to 96 Kbps. Its plan comparison says Free listeners use the provider's radio website and widgets; the direct-stream-link feature is not included on Free. This means we should use Caster.fm's official embed widget on the CICAN website, not assume a raw Icecast URL can be used in a normal HTML audio player.
 
@@ -34,7 +35,7 @@ https://f-droid.org/packages/cc.echonet.coolmicapp/
 
 Important: the F-Droid listing shows an older app release. Check compatibility and permissions on the Pixel 6 before relying on it for a public broadcast. Do not install APKs from unofficial download mirrors.
 
-In the source app, enter only the connection values supplied by the Caster.fm dashboard. The exact fields and mount point depend on the station's server configuration; do not guess them. Keep the bitrate at or below 96 Kbps for the Free plan. Caster.fm lists MP3 and Opus among its supported formats.
+In the source app, select Icecast and enter the connection values supplied by the Caster.fm dashboard: host, source port, exact mount point, username `source`, and the regenerated broadcast/source password. Keep the bitrate at or below 96 Kbps for the Free plan. Caster.fm supports Opus, Ogg, MP3, AAC and AAC+. Do not assume a server status of Online means audio is connected: Caster.fm says the broadcast status changes to On Air only after broadcaster software successfully sends a stream.
 
 ## 4. Pixel 6 preparation
 
@@ -65,3 +66,7 @@ The first website version reserves space for the programme archive and listener 
 ## 7. Free-plan reality
 
 A free live station can be tested without a monthly subscription, but free tiers have limits. Caster.fm Free Cloud does not provide AutoDJ for unattended 24/7 playback. Its Free plan uses the provider's radio website and widgets rather than a direct stream link. A phone-based broadcast also depends on the phone, network and source app staying connected.
+
+## 8. Current troubleshooting checkpoint
+
+Caster.fm's FAQ distinguishes the streaming server being Online from the broadcast being On Air. The source app must establish a source connection. If the test still says only “Connection Failed”, first rotate the exposed broadcast password and enter the new password, verify the host and source port, and verify the exact channel mount point. Do not publish credentials or include them in GitHub issues. If the app gives no detailed server error, contact Caster.fm support with the non-secret host, port, mount point, app name/version, Android version, and exact generic error text. Never send the password.
