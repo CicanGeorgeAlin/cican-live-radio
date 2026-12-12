@@ -61,11 +61,14 @@ Optional later feature: browser-based live DJ/microphone input. This is not requ
 
 ## Infrastructure requirements and costs
 
-AzuraCast's published minimum is a 64-bit x86_64 or ARM64 server, at least 2 GB RAM, and 20 GB storage. Its recommended hobby setup is 4 CPU cores, 4 GB RAM and 40 GB storage. See:
+**Approved budget: €0/month. Preferred location: Europe.** First candidate: Oracle Cloud Infrastructure (OCI) Always Free ARM64 Ampere A1 compute in a European home region. Oracle's current published allowance includes up to 2 OCPUs, 12 GB RAM, 200 GB combined block-volume storage and 10 TB/month outbound transfer, subject to quotas and terms. Free compute must be created in the tenancy's home region. Capacity may be unavailable, and qualifying idle instances may be reclaimed. This is a free pilot candidate, not guaranteed uninterrupted production hosting.
+
+AzuraCast officially supports ARM64. Its published minimum is 2 GB RAM and 20 GB storage; recommended hobby resources are 4 CPU cores, 4 GB RAM and 40 GB storage. See:
 - https://www.azuracast.com/docs/getting-started/requirements/
 - https://www.azuracast.com/docs/getting-started/installation/
+- https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
 
-AzuraCast software is free and open source. A production VPS is not necessarily free. Bandwidth, storage, backups, server maintenance and music licensing are separate considerations. No paid server is to be ordered without the owner's explicit approval.
+No paid VPS, trial, upgrade or billable resource may be selected without explicit owner approval. Before provisioning, every selected resource must be labelled Always Free in the Oracle console. See [FREE_HOSTING_PLAN.md](FREE_HOSTING_PLAN.md) for limitations and the deployment gate.
 
 ## Security and operations
 
