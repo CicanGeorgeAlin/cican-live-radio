@@ -7,19 +7,22 @@ A mobile-first, GitHub Pages website for a live voice radio station, recorded pr
 
 ## Current status
 
-- [x] Initial responsive website created.
-- [x] Placeholder for the live audio player.
-- [ ] Connect a public HTTPS Icecast listen URL.
+- [x] Responsive website created.
+- [x] GitHub Pages deployment workflow completed successfully.
+- [x] Live-player area prepared.
+- [ ] Create the Caster.fm station.
 - [ ] Configure the Pixel 6 broadcasting workflow.
+- [ ] Add the official Caster.fm listening widget to this website.
 - [ ] Add recorded programme entries and audio hosting.
 - [ ] Connect listener chat and guest call-ins.
-- [ ] Enable and verify GitHub Pages deployment.
 
 ## Important architecture
 
 GitHub Pages hosts the static website only. It does not receive a phone microphone or relay a live broadcast. A separate streaming provider is required.
 
-To connect the listener player, edit `index.html` and set `STREAM_URL` to the public HTTPS listen URL supplied by the radio host. Never put a source password, stream key or private credentials in this public repository.
+The selected starting provider is Caster.fm Free Cloud. Its published Free plan supports up to 400 listener slots and up to 96 Kbps, but the plan comparison does not include a direct stream link; free listeners use the provider's radio website and embeddable widgets. Therefore, when the station is created, use the official player/widget embed code supplied by Caster.fm in this website rather than assuming a raw audio URL will work.
+
+Never put a source password, API token, stream key or private credentials in this public repository. Only public player/widget embed information belongs on the website.
 
 ## Website
 
