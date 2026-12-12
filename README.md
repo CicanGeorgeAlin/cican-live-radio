@@ -21,6 +21,16 @@ CICAN will own the deployment, station configuration, media library, brand and c
 
 The first release is music-first. Listener calls, chat and guest conversations are not part of the initial scope.
 
+## Hosting decision
+
+- Budget: €0/month.
+- Preferred location: Europe.
+- First candidate: Oracle Cloud Always Free ARM64 compute in a European home region.
+- No paid trial, paid upgrade or billable resource without explicit owner approval.
+- Oracle free compute has capacity and idle-reclamation limitations; uninterrupted service is not guaranteed.
+
+See [FREE_HOSTING_PLAN.md](FREE_HOSTING_PLAN.md) before account setup or provisioning.
+
 ## Architecture
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system diagram, infrastructure requirements, security, music-rights notes and delivery phases.
