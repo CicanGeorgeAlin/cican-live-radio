@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="CICAN LIVE RADIO — live voice, recorded programmes and conversations with listeners.">
+<title>CICAN LIVE RADIO</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--panel:#101010;--line:#262626;--muted:#a3a3a3;--white:#f7f7f7;--red:#ff3b3b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202020 0,transparent 55%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}button{font:inherit}.wrap{width:min(920px,calc(100% - 32px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:1.15rem;font-weight:850;letter-spacing:.16em}.brand span{color:var(--red)}.founder{font-size:.78rem;color:var(--muted);letter-spacing:.08em}
+.hero{text-align:center;padding:64px 0 36px}.eyebrow{font-size:.72rem;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}.hero h1{font-size:clamp(2.4rem,8vw,5.4rem);line-height:.98;letter-spacing:-.06em;margin:14px 0}.hero p{color:var(--muted);max-width:560px;margin:18px auto}
+.livecard,.panel{background:linear-gradient(145deg,#151515,#090909);border:1px solid var(--line);border-radius:22px;padding:24px}
+.livecard{max-width:680px;margin:0 auto 28px;text-align:center;box-shadow:0 20px 70px #0008}
+.status{display:inline-flex;align-items:center;gap:9px;border:1px solid #482020;border-radius:99px;padding:6px 12px;color:#ff7777;font-size:.72rem;font-weight:800;letter-spacing:.16em}
+.dot{width:8px;height:8px;border-radius:50%;background:#666}.status.connected .dot{background:#ff3535;box-shadow:0 0 12px #ff3535}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 10px;padding:15px 25px;border:0;border-radius:999px;background:var(--white);color:#050505;font-weight:850;cursor:pointer;min-width:190px}
+.play:disabled{opacity:.42;cursor:not-allowed}.note{font-size:.82rem;color:var(--muted);margin:8px auto 0}.sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 54px}.panel h2{margin:0 0 8px;font-size:1.1rem}.panel p{color:var(--muted);font-size:.9rem;margin:0}.icon{font-size:1.5rem;margin-bottom:12px}.empty{margin-top:16px;padding:14px;border:1px dashed #383838;border-radius:12px;color:var(--muted);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:620px){.hero{padding:48px 0 28px}.sections{grid-template-columns:1fr}.livecard,.panel{padding:20px}.founder{max-width:120px;text-align:right}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">CICAN<span>.</span></div><div class="founder">FOUNDED BY CICAN GEORGE ALIN</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Independent voice · Worldwide listening</div><h1>LIVE RADIO</h1><p>A place for live conversations, recorded programmes and ideas worth sharing. Listen in from anywhere.</p></section>
+<section class="livecard" aria-labelledby="live-title">
+<div class="status" id="live-status"><span class="dot"></span><span id="status-label">STREAM NOT CONNECTED</span></div>
+<h2 id="live-title">Listen to CICAN</h2>
+<p class="note" id="stream-message">The radio player will become available when the free streaming station is configured.</p>
+<audio id="radio-audio" controls preload="none" style="display:none;width:100%;margin-top:18px"></audio>
+<button class="play" id="listen-button" disabled type="button">▶&nbsp; LISTEN LIVE</button>
+<p class="note">Live audio is delivered by the streaming provider, not by GitHub Pages.</p>
+</section>
+<section class="sections">
+<article class="panel"><div class="icon">◉</div><h2>Recorded programmes</h2><p>Previous broadcasts and special programmes will be collected here so listeners can return to them.</p><div class="empty">The archive is being prepared. No recordings have been published yet.</div></article>
+<article class="panel"><div class="icon">✉</div><h2>Join the conversation</h2><p>Listener messages and guest conversations will be added after the live chat service is connected.</p><div class="empty">Listener chat is not connected yet. Check back soon.</div></article>
+</section>
+</main>
+<footer><span>© <span id="year"></span> CICAN LIVE RADIO</span><span>SEE THE WORLD. HEAR THE VOICE.</span></footer>
+</div>
+<script>
+/* Configuration is intentionally empty until a streaming account is connected.
+   Add the public HTTPS Icecast listen URL here — never put a source password here. */
+const STREAM_URL = "";
+const audio = document.getElementById("radio-audio");
+const button = document.getElementById("listen-button");
+const status = document.getElementById("live-status");
+const label = document.getElementById("status-label");
+const message = document.getElementById("stream-message");
+document.getElementById("year").textContent = new Date().getFullYear();
+if (STREAM_URL) {
+  audio.src = STREAM_URL;
+  audio.style.display = "block";
+  button.disabled = false;
+  message.textContent = "The live stream is configured. Press play to listen.";
+  button.addEventListener("click", async () => {
+    try { await audio.play(); button.textContent = "Ⅱ  PAUSE LIVE"; }
+    catch { message.textContent = "Playback was blocked. Use the audio player controls to start listening."; }
+  });
+  audio.addEventListener("play", () => { label.textContent = "PLAYER CONNECTED"; status.classList.add("connected"); button.textContent = "Ⅱ  PAUSE LIVE"; });
+  audio.addEventListener("pause", () => { button.textContent = "▶  LISTEN LIVE"; });
+  audio.addEventListener("error", () => { label.textContent = "STREAM UNAVAILABLE"; status.classList.remove("connected"); });
+} else {
+  button.title = "The public stream URL has not been configured yet.";
+}
+</script>
+</body>
+</html>
