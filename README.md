@@ -47,7 +47,8 @@ GitHub Pages alone cannot run an always-on radio server or act as a large audio-
 - [x] GitHub Pages workflow exists.
 - [x] Music-first direction selected.
 - [x] Self-hosted AzuraCast architecture documented.
-- [ ] Approve hosting budget and provider.
+- [x] Approve €0/month budget and European location; Oracle Cloud Always Free selected as first candidate.
+- [ ] Verify Oracle account eligibility and European home-region availability.
 - [ ] Provision the radio server.
 - [ ] Install and secure AzuraCast.
 - [ ] Test music upload, AutoDJ and public listening end to end.
