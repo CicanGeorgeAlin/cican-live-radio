@@ -28,3 +28,7 @@ https://cicangeorgealin.github.io/cican-live-radio/
 ## Repository
 
 https://github.com/CicanGeorgeAlin/cican-live-radio
+
+## Setup guide
+
+See [BROADCASTING.md](BROADCASTING.md) for the Pixel 6 + Caster.fm free-plan setup, security notes, and public player configuration.
