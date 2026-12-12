@@ -1,37 +1,57 @@
 # CICAN LIVE RADIO
 
 **Founder:** CICAN GEORGE ALIN  
-**Tagline:** SEE THE WORLD. HEAR THE VOICE.
+**Product:** CICAN LIVE RADIO  
+**Purpose:** A music-first, self-hosted internet radio platform.
 
-A mobile-first, GitHub Pages website for a live voice radio station, recorded programmes and listener conversations.
+## Product direction
+
+CICAN LIVE RADIO is moving to a self-hosted platform. The selected radio engine is **AzuraCast**, a free/open-source web radio suite that includes music uploads, playlists, AutoDJ, live DJ options, Icecast streaming, public player pages and an API.
+
+CICAN will own the deployment, station configuration, media library, brand and custom mobile-first studio experience. The software is open source; a reliable always-on server, storage, bandwidth and backups are separate costs. No paid infrastructure will be ordered without explicit owner approval.
+
+## What the platform will do
+
+- Upload music from Pixel 6, Chromebook or laptop.
+- Organise tracks into playlists and scheduled rotations.
+- Run AutoDJ continuously from the server, without keeping the phone connected.
+- Provide a simple CICAN public player for listeners.
+- Show current track and station status.
+- Later: programme archive, recording uploads and optional live microphone input.
+
+The first release is music-first. Listener calls, chat and guest conversations are not part of the initial scope.
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system diagram, infrastructure requirements, security, music-rights notes and delivery phases.
+
+- GitHub stores source code and project documentation.
+- A CICAN-controlled VPS will run AzuraCast, Liquidsoap/AutoDJ and Icecast.
+- The CICAN website will be the public listening destination and, in later phases, the custom studio interface.
+
+GitHub Pages alone cannot run an always-on radio server or act as a large audio-media host.
 
 ## Current status
 
-- [x] Responsive website created.
-- [x] GitHub Pages deployment workflow completed successfully.
-- [x] Live-player area prepared.
-- [x] Create the Caster.fm station (CICAN LIVE RADIO).
-- [ ] Complete and verify the Pixel 6 source connection (current app test reports Connection Failed).
-- [ ] Add the official Caster.fm listening widget to this website after a successful source connection.
-- [ ] Add recorded programme entries and audio hosting.
-- [ ] Connect listener chat and guest call-ins.
+- [x] Responsive GitHub Pages website exists.
+- [x] GitHub Pages workflow exists.
+- [x] Music-first direction selected.
+- [x] Self-hosted AzuraCast architecture documented.
+- [ ] Approve hosting budget and provider.
+- [ ] Provision the radio server.
+- [ ] Install and secure AzuraCast.
+- [ ] Test music upload, AutoDJ and public listening end to end.
+- [ ] Build CICAN-branded studio controls and archive.
 
-## Important architecture
+The Caster.fm station was an experiment only. It is not the target production system. Never publish any Caster.fm or future server password, SSH key, stream key or API token in this repository.
 
-GitHub Pages hosts the static website only. It does not receive a phone microphone or relay a live broadcast. A separate streaming provider is required.
+## Important music-rights note
 
-The selected provider is Caster.fm Free Cloud. The station has been created and its dashboard has shown the streaming server as Online. The Pixel 6 source-app test is not yet successful. Its published Free plan supports up to 400 listener slots and up to 96 Kbps, but the plan comparison does not include a direct stream link; free listeners use the provider's radio website and embeddable widgets. Therefore, when the station is created, use the official player/widget embed code supplied by Caster.fm in this website rather than assuming a raw audio URL will work.
+The station owner must ensure music is owned, licensed, public domain, or otherwise cleared for the intended online broadcast and territories. AzuraCast does not grant music-broadcast rights. Confirm the applicable Irish/EU licensing obligations before public music broadcasting.
 
-Never put a source password, API token, stream key or private credentials in this public repository. Only public player/widget embed information belongs on the website.
+## Links
 
-## Website
-
-https://cicangeorgealin.github.io/cican-live-radio/
-
-## Repository
-
-https://github.com/CicanGeorgeAlin/cican-live-radio
-
-## Setup guide
-
-See [BROADCASTING.md](BROADCASTING.md) for the Pixel 6 + Caster.fm free-plan setup, security notes, and public player configuration.
+- Website: https://cicangeorgealin.github.io/cican-live-radio/
+- Repository: https://github.com/CicanGeorgeAlin/cican-live-radio
+- AzuraCast: https://www.azuracast.com/
+- AzuraCast installation: https://www.azuracast.com/docs/getting-started/installation/
